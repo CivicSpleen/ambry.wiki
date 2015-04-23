@@ -30,7 +30,7 @@ At this point, your Github form of ambry should have a notice that you can creat
 
 If you want to merge the feature back onto your develop branch: 
 
-``
+```
 $ git checkout develop
 $ git merge --no-ff myfeature
 $ git branch -d myfeature # Optional; its only in your repo. 
