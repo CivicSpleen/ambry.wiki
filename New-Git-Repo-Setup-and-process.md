@@ -32,6 +32,8 @@ Now, your work is back in github, in your repository. The only thing left to do 
 2. Switch to the develop branch
 3. Click the grey 'Pull Request' link
 
+![](https://civicknowledge.box.com/shared/static/zww0lu0ofgzok8i6l6peml2qw4sh84ca.png)
+
 
 
 
