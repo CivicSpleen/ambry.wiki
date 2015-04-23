@@ -1,10 +1,9 @@
 # TLDR
 
-1. Fork the project. When I see the fork, I'll add you to the Github team. 
-2. For each issue, Assign the issue to yourself, then create a branch off of develop in your own repo. 
-3. When done, merge back to your own develop branch.
-4. Commit to your own repo. Push back to your own github origin. 
-5. Issue a Pull request back to CivicKnowledge:develop to  submit the work. 
+1. Fork the project. When I see the fork, I'll add you to the Github team. ( Or message me with your account name )
+2. For each issue, Assign the issue to yourself, then create a branch off of develop in your own fork of the repo. 
+3. Commit to your own repo. Push the branch back to your own github origin. 
+4. Issue a Pull request back to CivicKnowledge:develop to submit the work. 
 
 # Basic Workflow
 
