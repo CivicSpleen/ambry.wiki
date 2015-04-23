@@ -31,7 +31,7 @@ $ git checkout develop
 $ git merge upstream/master
 ```
 
-
+Now, your develop branch will be in sync with the upstream CivicKnowledge branch, and you can [work on your feature branch](http://nvie.com/posts/a-successful-git-branching-model/#feature-branches).
 
 
 
