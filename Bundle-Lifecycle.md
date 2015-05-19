@@ -25,3 +25,20 @@ Source bundles are installed into a library, and the build process uses the libr
 
 ![](ambry-lifecycle.png)
 
+## Build Bundles
+
+Current build bundles have an internal directory structure, primarily a ``meta`` directory. The new ones will always be flat, with no subdirectories. The files that the the bundle uses and tracks are: 
+
+- build.py: code file for building the bundle
+- meta.py: code file for one-time manipulations. 
+- bundle.yaml: main configuration
+- meta.yaml: Main configuration, plus generated configuration
+- schema.csv: tables and columns
+- column_map.csv: Maps columns names from the source to the schema.  
+- documentation.md: Auxiliary documentation
+
+
+
+
+
+
