@@ -25,6 +25,18 @@ Source bundles are installed into a library, and the build process uses the libr
 
 ![](ambry-lifecycle.png)
 
+When the develop is finished with the bundle and ready to release, the developer pushes a prepared, but unbuilt Build Bundle to a source library. A Source Library is a file store ( usually S3 ) that holds build bundle before they are built. 
+
+## Production Lifecycle
+
+In production, a production build server will get a source build bundle from the Source Library, load it into the Local Library, and build it. If the build is successful, the build server pushes the built bundles to the a Remote Library. 
+
+Production builds are inherently multi-threaded or multi-processor. Each build process work only from a Partition database. The partitions are created first, then they are loaded with all of the configuration that they'll need to built, primarily source entries ( from the source key in the metadata ). The partitions also get the code from the ``build.py`` file, and a dictionary of data to use to call a build_partitions() method. 
+
+The partition can be built with no other information than what is in the partition database, and what can be downloaded based on information in the partition. As a result, the partitions can be sent to a buld farm to be built. 
+
+( This imples that the ``prepare`` phase will need to be able to identify all of the partitions that will be built, before the build begins. )
+
 ## Build Bundles
 
 Current build bundles have an internal directory structure, primarily a ``meta`` directory. The new ones will always be flat, with no subdirectories. The files that the the bundle uses and tracks are: 
@@ -37,6 +49,20 @@ Current build bundles have an internal directory structure, primarily a ``meta``
 - column_map.csv: Maps columns names from the source to the schema.  
 - documentation.md: Auxiliary documentation
 
+In the build state, there are a few broad categories for bundles: 
+
+- Source Build Bundles are built from external files, referenced in the ``source`` section of the metadata. 
+- Dependent Build Bundles are build from other bundles, referenced in the  ``dependencies`` section of the metadata. 
+
+Source Build Bundles usually load their files in without modification. Modifications, additional columns, and other transformations are performed by a Dependent Build Bundle. 
+
+Source bundles should have a variant name of 'source'. Dependent bundles normally don't have a variant name. 
+
+## Updates
+
+A major reason for moving to a more library-centric model is to make it easier to have bundles that automatically update. An updatable bundle is one that has dependencies on another bundle, or source files, can detect when a dependency changes, and can be queued for rebuilding. 
+
+There is no support for chaining dependencies -- if a bundle that is updates is a dependency for other bundles, the dependent bundles are not notified. Instead, there is a regular process for checking what bundles need to be updated, and the dependent bundles will get updated on the next run of the process. 
 
 
 
