@@ -23,5 +23,5 @@ Source bundles are installed into a library, and the build process uses the libr
 7. The Library Bundle is synced with the Edit Bundle.
 8. The Edit bundle is committed to git. 
 
-
+![](ambry-lifecycle.png)
 
